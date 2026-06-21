@@ -1,0 +1,436 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Независимая автотехническая экспертиза | ИП Нестеренко Н.О.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Times New Roman', Georgia, serif;
+            background: #f0f4f9;
+            color: #1a2c3e;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Шапка */
+        .hero {
+            background: linear-gradient(135deg, #0B2A4A 0%, #1E4A76 100%);
+            border-radius: 32px;
+            padding: 40px;
+            color: white;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hero-text h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .hero-text p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .expert-badge {
+            display: inline-block;
+            background: #C9A03D;
+            color: #0B2A4A;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .hero-icon {
+            font-size: 80px;
+            background: rgba(255,255,255,0.1);
+            width: 120px;
+            height: 120px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Обзор услуг */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #1E4A76;
+        }
+
+        /* Преимущества */
+        .section-title {
+            font-size: 26px;
+            font-weight: bold;
+            margin: 40px 0 20px 0;
+            text-align: center;
+            color: #0B2A4A;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .advantage {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+        }
+        .advantage .emoji {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        .advantage h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #0B2A4A;
+        }
+
+        /* КАТАЛОГ УСЛУГ */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        .catalog-item {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.2s;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+        }
+        .catalog-item:hover {
+            transform: translateY(-3px);
+        }
+        .catalog-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1E4A76;
+            margin-bottom: 12px;
+            border-left: 4px solid #C9A03D;
+            padding-left: 14px;
+        }
+        .catalog-desc {
+            font-size: 14px;
+            color: #4a5568;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        .catalog-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0B2A4A;
+            margin: 10px 0;
+        }
+        .price-note {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 8px;
+            border-top: 1px solid #edf2f7;
+            padding-top: 8px;
+        }
+
+        /* Блок оплаты */
+        .payment-block {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .pay-button {
+            display: inline-block;
+            background: #1E4A76;
+            color: white;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 60px;
+            text-decoration: none;
+            margin: 20px 0;
+            transition: all 0.2s;
+        }
+        .pay-button:hover {
+            background: #0B2A4A;
+            transform: scale(1.02);
+        }
+        .check-info {
+            font-size: 14px;
+            color: #2c5282;
+            background: #eef2ff;
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 40px;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .faq-question {
+            font-weight: bold;
+            font-size: 18px;
+            color: #0B2A4A;
+            margin-bottom: 8px;
+        }
+        .faq-answer {
+            color: #4a5568;
+            font-size: 15px;
+        }
+
+        /* Контакты */
+        .contacts {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+        }
+        .contact-card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 30px;
+            text-align: center;
+            min-width: 200px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+        }
+        .contact-card .icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 13px;
+            color: #718096;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 700px) {
+            .hero {
+                padding: 25px;
+            }
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Шапка -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>ИП Нестеренко Николай Олегович</h1>
+                <p>Судебный эксперт-техник • Реестр Минюста РФ № 7431 • Стаж 8 лет</p>
+                <div class="expert-badge">Независимая автотехническая экспертиза ТС</div>
+            </div>
+            <div class="hero-icon">⚖️</div>
+        </div>
+    </div>
+
+    <!-- Обзор услуг -->
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon">🔍</div>
+            <h3>Экспертиза после ДТП</h3>
+            <p>Расчёт стоимости восстановительного ремонта без учёта износа</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">💰</div>
+            <h3>Рыночная стоимость + годные остатки</h3>
+            <p>Оценка автомобиля и расчёт остатков при полной гибели</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">⚖️</div>
+            <h3>Судебная экспертиза</h3>
+            <p>Полное заключение по определению суда</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">🔧</div>
+            <h3>Экспертиза качества ремонта</h3>
+            <p>Оценка соответствия выполненных работ требованиям</p>
+        </div>
+    </div>
+
+    <!-- Преимущества -->
+    <div class="section-title">Почему мне доверяют</div>
+    <div class="advantages-grid">
+        <div class="advantage">
+            <div class="emoji">📜</div>
+            <h4>Госреестр экспертов</h4>
+            <p>№ 7431, аттестованный эксперт-техник Минюста РФ</p>
+        </div>
+        <div class="advantage">
+            <div class="emoji">🎓</div>
+            <h4>Диплом судебного эксперта-техника</h4>
+            <p>Профессиональная переподготовка</p>
+        </div>
+        <div class="advantage">
+            <div class="emoji">⚡</div>
+            <h4>Оперативно</h4>
+            <p>Заключение за 5 рабочих дней после осмотра</p>
+        </div>
+        <div class="advantage">
+            <div class="emoji">💳</div>
+            <h4>Фиксированные цены</h4>
+            <p>Без скрытых комиссий, чеки от ЮKassa</p>
+        </div>
+    </div>
+
+    <!-- КАТАЛОГ УСЛУГ -->
+    <div class="section-title">Каталог моих услуг</div>
+    <div class="catalog-grid">
+        <div class="catalog-item">
+            <div class="catalog-title">📋 Экспертиза после ДТП</div>
+            <div class="catalog-desc">Стоимость зависит от количества повреждённых позиций в акте осмотра.</div>
+            <div class="catalog-price">до 5 позиций — 5 000 ₽</div>
+            <div class="catalog-price">до 15 позиций — 6 000 ₽</div>
+            <div class="catalog-price">до 30 позиций — 7 000 ₽</div>
+            <div class="catalog-price">до 50 позиций — 10 000 ₽</div>
+            <div class="catalog-price">до 100 позиций — 18 000 ₽</div>
+            <div class="catalog-price">более 100 позиций — 25 000 ₽</div>
+            <div class="price-note">*Цена фиксирована для каждого диапазона.</div>
+        </div>
+
+        <div class="catalog-item">
+            <div class="catalog-title">💰 Рыночная стоимость ТС + годные остатки</div>
+            <div class="catalog-desc">Определение среднерыночной стоимости автомобиля и расчёт годных остатков.</div>
+            <div class="catalog-price">5 000 ₽</div>
+        </div>
+
+        <div class="catalog-item">
+            <div class="catalog-title">⚖️ Судебная экспертиза (по назначению суда)</div>
+            <div class="catalog-desc">Подготовка полного экспертного заключения по вопросам суда.</div>
+            <div class="catalog-price">45 000 ₽</div>
+        </div>
+
+        <div class="catalog-item">
+            <div class="catalog-title">🚗 Выезд на осмотр</div>
+            <div class="catalog-desc">Выезд эксперта в пределах г. Красноярска (до 10 км от центра).</div>
+            <div class="catalog-price">1 000 ₽</div>
+        </div>
+
+        <div class="catalog-item">
+            <div class="catalog-title">📄 Составление акта осмотра</div>
+            <div class="catalog-desc">Фиксация повреждений, фототаблица, детальное описание.</div>
+            <div class="catalog-price">3 000 ₽</div>
+        </div>
+
+        <div class="catalog-item">
+            <div class="catalog-title">🔧 Экспертиза качества ремонта</div>
+            <div class="catalog-desc">Оценка соответствия ремонтных работ нормативам.</div>
+            <div class="catalog-price">20 000 ₽</div>
+        </div>
+    </div>
+
+    <!-- БЛОК ОПЛАТЫ С ВАШЕЙ ССЫЛКОЙ -->
+    <div class="payment-block">
+        <p style="font-size: 18px; margin-bottom: 10px;">Выберите услугу и оплатите онлайн после согласования со мной.</p>
+        <a href="https://yookassa.ru/my/i/ajK_4DhQ5Pa8/l" class="pay-button" target="_blank">
+            💳 Оплатить онлайн
+        </a>
+        <div class="check-info">✅ Чек отправляется на email • Оплата по карте, СБП, Apple Pay, Google Pay</div>
+        <p style="margin-top: 15px; font-size: 13px;">После оплаты я свяжусь с вами для согласования деталей и даты осмотра.</p>
+    </div>
+
+    <!-- FAQ -->
+    <div class="section-title">Частые вопросы</div>
+    <div class="faq-item">
+        <div class="faq-question">Сколько времени занимает экспертиза?</div>
+        <div class="faq-answer">После осмотра и получения всех документов — до 5 рабочих дней.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">Какие документы нужны от меня?</div>
+        <div class="faq-answer">СТС или ПТС, справка о ДТП, постановление (если есть), фотографии повреждений.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">Выдаёте ли вы чек?</div>
+        <div class="faq-answer">Да, при онлайн-оплате вы получаете кассовый чек от ЮKassa — легальный документ для ФНС и суда.</div>
+    </div>
+
+    <!-- Контакты -->
+    <div class="section-title">Связаться со мной</div>
+    <div class="contacts">
+        <div class="contact-card">
+            <div class="icon">📞</div>
+            <div><strong>+7 999 448-6602</strong></div>
+            <div style="font-size: 12px;">Звонки, MAX</div>
+        </div>
+        <div class="contact-card">
+            <div class="icon">✉️</div>
+            <div><strong>4486602@mail.ru</strong></div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <div class="footer">
+        <p>ИП Нестеренко Николай Олегович | ИНН 244315519197 | ОГРНИП 326246800030527</p>
+        <p>Реестровый номер эксперта-техника: 7431</p>
+        <p>© 2026 Все права защищены</p>
+    </div>
+</div>
+</body>
+</html>
